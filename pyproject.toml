@@ -1,0 +1,22 @@
+[project]
+name = "flask-boilerplate"
+version = "0.1.0"
+description = "A simple task management application"
+authors = [
+    { name = "Camilo Londoño López", email = "9260905+camiloll@users.noreply.github.com" }
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "dotenv>=0.9.9",
+    "flask>=3.1.2",
+    "flask-sqlalchemy>=3.1.1",
+    "flask-wtf>=1.2.2",
+    "gunicorn>=23.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.12.0",
+    "isort>=7.0.0",
+]

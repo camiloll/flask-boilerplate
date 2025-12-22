@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Tasks</h1>
+
+<form method="post" action="/add">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input name="title" placeholder="Title">
+  <button type="submit">Add</button>
+</form>
+
+<ul>
+  {% for task in tasks %}
+  <li>
+    <span style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+      <form method="post" action="/complete/{{task.id}}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="checkbox" name="completed" onchange="this.form.submit()" {% if task.completed %}checked{% endif %}>
+      </form>
+      {{task.title}}
+      <form method="post" action="/delete/{{task.id}}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Delete</button>
+      </form>
+    </span>
+  </li>
+  {% endfor %}
+</ul>
+
+{% endblock %}
