@@ -1,6 +1,6 @@
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase
-
+from datetime import datetime
 
 # Define the base model
 class Base(DeclarativeBase):
@@ -16,6 +16,8 @@ class Task(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(42), nullable=False)
     completed = db.Column(db.Boolean, default=False)
+    created_at = db.Column(db.DateTime, nullable=True, default=datetime.now)
+    updated_at = db.Column(db.DateTime, nullable=True, default=datetime.now, onupdate=datetime.now)
     # CHALLENGE: add a created_at, updated_at timestamp columns
     # Also, add proper UI to see this feature in action
 

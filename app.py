@@ -1,8 +1,10 @@
 import os
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, redirect, render_template, request
+from flask import Flask, jsonify, redirect, render_template, request, Response
 from flask_wtf.csrf import CSRFProtect
+from flask_migrate import Migrate
+from flask_login import LoginManager
 
 from models import Task, db
 
@@ -17,6 +19,13 @@ csrf = CSRFProtect(app)
 
 # Initialize the database
 db.init_app(app)
+
+# Initialize migrate
+migrate = Migrate(app, db)
+
+login_manager = LoginManager()
+
+login_manager.init_app(app)
 
 # Create the database tables if they don't exist yet
 with app.app_context():
@@ -36,7 +45,9 @@ def add():
     task = Task(title=request.form["title"])
     db.session.add(task)  # Add the new task to the session
     db.session.commit()  # Commit the session to save the task
-    return redirect("/")  # CHALLENGE: redirect without using redirect() function
+    response = Response(status=303)
+    response.headers["Location"] = "/"
+    return response
 
 
 @app.route("/complete/<int:id>", methods=["POST"])
@@ -49,13 +60,18 @@ def complete(id: int):
     return redirect("/")
 
 
-@app.route("/delete/<int:id>", methods=["POST"])
-def delete(id: int):
+@app.route("/delete/<id>", methods=["POST"])
+def delete(id: str):
     # CHALLENGE: if id = -1 delete all tasks
     # Also, add proper UI to use this feature
-    task = Task.query.get_or_404(id)
-    db.session.delete(task)  # Delete the task from the session
-    db.session.commit()
+    
+    if id == "-1":
+        Task.query.delete()
+        db.session.commit()
+    else:
+        task = Task.query.get_or_404(id)
+        db.session.delete(task)  # Delete the task from the session
+        db.session.commit()
     return redirect("/")
 
 

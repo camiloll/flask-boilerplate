@@ -8,7 +8,10 @@
   <input name="title" placeholder="Title">
   <button type="submit">Add</button>
 </form>
-
+<form method="post" action="/delete/-1">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Delete all</button>
+</form>
 <ul>
   {% for task in tasks %}
   <li>
@@ -17,7 +20,7 @@
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="checkbox" name="completed" onchange="this.form.submit()" {% if task.completed %}checked{% endif %}>
       </form>
-      {{task.title}}
+      {{task.title}} | Created at: {{task.created_at.strftime("%Y-%m-%d")}} | Updated at: {{task.updated_at}}
       <form method="post" action="/delete/{{task.id}}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button type="submit">Delete</button>
